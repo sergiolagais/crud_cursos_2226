@@ -1,0 +1,24 @@
+{
+  "name": "crud_cursos_2226",
+  "version": "1.0.0",
+  "description": "trabalho crud cursos para prova P2",
+  "homepage": "https://github.com/sergiolagais/crud_cursos_2226#readme",
+  "bugs": {
+    "url": "https://github.com/sergiolagais/crud_cursos_2226/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergiolagais/crud_cursos_2226.git"
+  },
+  "license": "ISC",
+  "author": "sergio lagais pacheco",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}
