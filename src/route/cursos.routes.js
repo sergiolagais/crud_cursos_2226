@@ -5,4 +5,6 @@ const cursosRouter = Router();
 
 cursosRouter.post('/cursos', cursosController.createCursosController);
 
+cursosRouter.get('/cursos',cursosController.readALLcursosController);
+
 export default cursosRouter;

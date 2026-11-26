@@ -7,7 +7,7 @@ async function createCursosController(request, response) {
         const cursos = await cursosService.createCursosService(novoCursos);
         response.status(201).send(cursos);
     } catch (error) {
-        response.status(404).send(error.message);
+        response.status(400).send(error.message);
     }
 }
 
