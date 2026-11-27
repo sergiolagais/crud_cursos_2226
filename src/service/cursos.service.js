@@ -7,7 +7,11 @@ async function createCursosService(novoCursos) {
     }
     return cursos;
 }
+async function readAllcursosService(){
+    return await cursosRepository.readAllcursosRepository();
+}
 
 export default {
  createCursosService,
+ readAllcursosService
 };   

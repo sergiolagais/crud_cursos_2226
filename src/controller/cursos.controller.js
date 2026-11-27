@@ -1,8 +1,8 @@
 import cursosService from '../service/cursos.service.js';
 import { response } from 'express';
 
-async function createCursosController(request, response) {
-    const novoCursos = request.body;
+async function createCursosController(req, res) {
+    const novoCursos = req.body;
     try {
         const cursos = await cursosService.createCursosService(novoCursos);
         response.status(201).send(cursos);
@@ -11,6 +11,16 @@ async function createCursosController(request, response) {
     }
 }
 
+async function readAllcursosController(req, res) {
+    try{
+        const cursos = await cursosService.readAllcursosController();
+        res.status(200).json(cursos);
+    }catch (error) {
+        res.status(error.status || 500).json({error: error.message});
+    }
+}
+
 export default {
-    createCursosController
+    createCursosController,
+    readAllcursosController
 }
