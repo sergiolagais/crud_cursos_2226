@@ -25,7 +25,7 @@ function createCursosRepository(novoCursos) {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve({ id: this.lastID });
+                    resolve({novoCursos: {...novoCursos, id: this.lastID }});
                 }
             }
         )
@@ -33,7 +33,7 @@ function createCursosRepository(novoCursos) {
 }
 
 function readAllcursosRepository() {
-    return new promisse((resolve,reject) =>{
+    return new Promise((resolve,reject) =>{
         db.all(`SELECT * FROM cursos`, [], (err,rows) =>{
             if (err) {
                 reject(err);
