@@ -3,8 +3,6 @@ import cursosController from '../controller/cursos.controller.js';
 
 const cursosRouter = Router();
 
-cursosRouter.post('/cursos', cursosController.createCursosController);
-
-cursosRouter.get('/cursos', cursosController.readAllcursosController);
-
+cursosRouter.post("/cursos", cursosController.createCursosController);
+cursosRouter.get("/cursos", cursosController.findAllCursosController);
 export default cursosRouter;

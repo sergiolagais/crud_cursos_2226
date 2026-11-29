@@ -25,26 +25,29 @@ function createCursosRepository(novoCursos) {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve({novoCursos: {...novoCursos, id: this.lastID }});
+                    resolve({id: this.lastID,
+                        novoCursos
+                    });
                 }
             }
         )
     });
 }
 
-function readAllcursosRepository() {
+function findAllCursosRepository() {
     return new Promise((resolve,reject) =>{
-        db.all(`SELECT * FROM cursos`, [], (err,rows) =>{
-            if (err) {
-                reject(err);
+        db.all(`SELECT * FROM cursos`, [], (error,rows) =>{
+            if (error) {
+                reject(console.error()
+                );
             }else {
                 resolve(rows);
             }
-        })
-    })
+        });
+    });
 }
 
 export default {
     createCursosRepository,
-    readAllcursosRepository
+    findAllCursosRepository
 };  

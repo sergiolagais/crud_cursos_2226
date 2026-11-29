@@ -15,12 +15,11 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start":"index.js",
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "express": "^5.3.0",
     "sqlite3": "^6.0.1"
-  },
-  "devDependencies": {}
+  }
 }
