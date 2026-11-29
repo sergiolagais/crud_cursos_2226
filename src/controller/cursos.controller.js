@@ -2,20 +2,24 @@ import { response } from 'express';
 import cursosService from '../service/cursos.service.js';
 
 async function createCursosController(request, response) {
- const novoCursos = request.body;  
+ 
+    const novoCurso = request.body;  
     
  try {
-    const cursos = await cursosService.createCursosService(novoCursos);
-    response.status(201).send(cursos);
+    const curso = await cursosService.createCursosService(novoCurso);
+    response.status(201).send(curso);
 } catch (error) {
         response.status(400).send(error.message);
     }
 }
 
-async function findAllCursosController(requeste, response) {
+async function readAllCursosController(request, response) {
+   
     try{
-        const cursos = await cursosService.findAllCursosController();
+        
+        const cursos = await cursosService.readAllCursosService();
         response.status(200).send(cursos);
+    
     }catch (error) {
         response.status(404).send( error.message);
     }
@@ -23,5 +27,5 @@ async function findAllCursosController(requeste, response) {
 
 export default {
     createCursosController,
-    findAllCursosController
+    readAllCursosController
 }

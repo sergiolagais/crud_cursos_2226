@@ -16,38 +16,44 @@ function createCursosRepository(novoCursos) {
             area, 
             nivel,
             modalidade, 
+       
         } = novoCursos;
+       
         db.run(
-            `INSERT INTO cursos (nome, area, nivel,modalidade)
+            `INSERT INTO cursos(nome, area, nivel, modalidade)
             VALUES (?, ?, ?, ?)`,
             [nome, area, nivel, modalidade],
             (error) => {
                 if (error) {
                     reject(error);
                 } else {
-                    resolve({id: this.lastID,
-                        novoCursos
-                    });
+                    resolve(novoCursos);
+             
+                    
                 }
             }
         )
     });
 }
 
-function findAllCursosRepository() {
-    return new Promise((resolve,reject) =>{
-        db.all(`SELECT * FROM cursos`, [], (error,rows) =>{
-            if (error) {
-                reject(console.error()
-                );
-            }else {
-                resolve(rows);
+function readAllCursosRepository() {
+    return new Promise((resolve, reject) => {
+        db.all(
+            `SELECT * FROM cursos`,
+            [],
+            (error, rows) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(rows);
+                }
             }
-        });
+        );
     });
 }
 
+
 export default {
     createCursosRepository,
-    findAllCursosRepository
-};  
+    readAllCursosRepository
+}
