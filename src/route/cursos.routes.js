@@ -5,6 +5,9 @@ import { Router } from "express";
 const cursosRouter = Router();
 
 cursosRouter.post("/cursos", cursosController.createCursosController);
+
 cursosRouter.get("/cursos", cursosController.readAllCursosController);
+
+cursosRouter.delete("/cursos/:id", cursosController.deleteCursosController);
 
 export default cursosRouter;

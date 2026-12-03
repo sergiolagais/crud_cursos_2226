@@ -52,8 +52,27 @@ function readAllCursosRepository() {
     });
 }
 
+function deleteCursosRepository(id) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            `DELETE FROM cursos WHERE id = ?`,
+            [id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({
+                        message: "cursos excluído com sucesso !"
+                    });
+                }
+            }
+        );
+    });
+}
+
 
 export default {
     createCursosRepository,
-    readAllCursosRepository
+    readAllCursosRepository,
+    deleteCursosRepository
 }

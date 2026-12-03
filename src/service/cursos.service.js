@@ -14,7 +14,19 @@ async function readAllCursosService(){
     return Cursos;
 }
 
+
+async function deleteCursosService(id) {
+    const mensagemRetorno = await cursosRepository.deleteCursosRepository(id);
+
+    if (!mensagemRetorno) {
+        throw new Error("Erro ao deletar curso!");
+    }
+
+     return mensagemRetorno;
+}
+   
 export default {
- createCursosService,
- readAllCursosService
-}  
+  createCursosService,
+  readAllCursosService,
+  deleteCursosService
+}
