@@ -55,7 +55,7 @@ function readAllCursosRepository() {
 function deleteCursosRepository(id) {
     return new Promise((resolve, reject) => {
         db.run(
-            `DELETE FROM cursos WHERE id = ?`,
+            `DELETE FROM cursos WHERE id_cursos = ?`,
             [id],
             (error) => {
                 if (error) {
@@ -71,8 +71,37 @@ function deleteCursosRepository(id) {
 }
 
 
+function updateCursosRepository(id, cursosAlterado) {
+    return new Promise((resolve, reject) => {
+        const {
+            nome,
+            area,
+            nivel,
+            modalidade
+        } = cursosAlterado;
+
+        db.run(
+            `UPDATE cursos
+            SET nome  = ?,
+                area = ?,
+                nivel  = ?,
+                modalidade = ?
+            WHERE id_cursos = ?`,
+            [nome, area, nivel, modalidade, id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(cursosAlterado);
+                }
+            }
+        );
+    });
+}
+
 export default {
     createCursosRepository,
     readAllCursosRepository,
-    deleteCursosRepository
+    deleteCursosRepository,
+    updateCursosRepository
 }

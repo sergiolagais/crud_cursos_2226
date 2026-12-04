@@ -10,4 +10,6 @@ cursosRouter.get("/cursos", cursosController.readAllCursosController);
 
 cursosRouter.delete("/cursos/:id", cursosController.deleteCursosController);
 
+cursosRouter.put("/cursos/:id", cursosController.updateCursosController);
+
 export default cursosRouter;

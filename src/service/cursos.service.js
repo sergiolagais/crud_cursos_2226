@@ -23,10 +23,23 @@ async function deleteCursosService(id) {
     }
 
      return mensagemRetorno;
+
 }
-   
+ 
+async function updateCursosService(id, cursosAlterado) {
+
+    const cursosRetorno = await cursosRepository.updateCursosRepository(id, cursosAlterado);
+
+    if (!cursosRetorno) {
+        throw new Error("Erro ao atualizar o curso!");
+    }
+
+    return cursosRetorno;
+}
+
 export default {
   createCursosService,
   readAllCursosService,
-  deleteCursosService
+  deleteCursosService,
+  updateCursosService
 }
